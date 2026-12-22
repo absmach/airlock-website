@@ -1,6 +1,7 @@
 """Build the static site into dist/. Add --preview for a copy that opens from disk."""
 
 import hashlib
+import importlib
 import json
 import os
 import re
@@ -28,6 +29,8 @@ except ImportError:
         ],
         check=True,
     )
+    # Python remembers that .pydeps was missing at startup, so make it look again.
+    importlib.invalidate_caches()
     import markdown
 
 out = Path("dist")
