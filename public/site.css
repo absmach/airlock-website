@@ -1757,7 +1757,7 @@ main section.chapter.paper {
   background-image: url(instruments.webp);
   width: min(78%, 350px);
   margin: 56px 0 0 -7%;
-  filter: invert(1) hue-rotate(194deg);
+  filter: invert(1) hue-rotate(185deg) brightness(1.15);
 }
 @media (max-width: 800px) {
   .directory {
