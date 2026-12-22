@@ -33,6 +33,7 @@ except ImportError:
     importlib.invalidate_caches()
     import markdown
 
+site = "https://airlock.absmach.eu/"
 out = Path("dist")
 shutil.rmtree(out, ignore_errors=True)
 shutil.copytree("public", out)
@@ -59,6 +60,7 @@ def page(folder, title, content):
     html = layout.replace("{{title}}", title).replace("{{page}}", kind)
     html = html.replace("{{nav}}", menu).replace("{{footer}}", sections.footer())
     html = html.replace("{{description}}", escape(summary[:240]))
+    html = html.replace("{{url}}", site + "".join(f"{part}/" for part in slug))
     (folder / "index.html").write_text(html.replace("{{content}}", content))
 
 
@@ -324,7 +326,7 @@ css.write_text(
 for path in out.rglob("*.html"):
     path.write_text(
         re.sub(
-            r'((?:src|href)="/)([\w.-]+\.(?:css|js|svg|webp))"',
+            rf'((?:src|href)="/|content="{site})([\w.-]+\.(?:css|js|svg|webp|png))"',
             lambda m: f'{m[1]}{version(m[2])}"',
             path.read_text(),
         )

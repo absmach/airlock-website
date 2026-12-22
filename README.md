@@ -69,6 +69,8 @@ examples and version numbers in `sections.py`, and the provider diagrams in
 - **Illustrations** follow the accent. `python3 tools/recolor.py [degrees]`
   shifts the originals from `art-src/` into `public/`. It needs Pillow and
   NumPy. The default of 23° turns the original orange into amber.
+- **The link preview** shown in Slack and social posts is `public/card.png`. Edit
+  `tools/card.html` and save a 1200 × 630 screenshot of it over that file.
 - **Motion** is skipped for visitors who prefer reduced motion. Keep it that way.
 - **Copy** says what Airlock does, not what it is written in. The session,
   gateway and ledger demos are simulations and are labelled as examples.
