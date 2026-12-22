@@ -238,7 +238,9 @@ p {
   aspect-ratio: 1;
   display: grid;
   place-items: center;
-  mix-blend-mode: screen;
+}
+.machine picture {
+  display: contents;
 }
 .strip,
 #providers,
@@ -1211,7 +1213,6 @@ article h3 {
 }
 .component {
   background: url(flow-parts.webp) 0 0 / 300% 300% no-repeat;
-  mix-blend-mode: screen;
   width: 100%;
   filter: grayscale(1) brightness(0.65);
   transition: filter 0.25s;
@@ -1585,7 +1586,6 @@ h2 {
   background-size: 300% 200%;
   aspect-ratio: 1;
   width: 100%;
-  mix-blend-mode: screen;
 }
 .instrument.platform {
   background-position: 0 0;
@@ -1608,7 +1608,6 @@ h2 {
 .about-iris {
   justify-self: center;
   width: 86%;
-  mix-blend-mode: screen;
 }
 .about-story {
   display: grid;
@@ -1758,8 +1757,7 @@ main section.chapter.paper {
   background-image: url(instruments.webp);
   width: min(78%, 350px);
   margin: 56px 0 0 -7%;
-  mix-blend-mode: multiply;
-  filter: invert(1) hue-rotate(180deg);
+  filter: invert(1) hue-rotate(194deg);
 }
 @media (max-width: 800px) {
   .directory {

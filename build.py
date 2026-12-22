@@ -326,7 +326,7 @@ css.write_text(
 for path in out.rglob("*.html"):
     path.write_text(
         re.sub(
-            rf'((?:src|href)="/|content="{site})([\w.-]+\.(?:css|js|svg|webp|png))"',
+            rf'((?:src|srcset|href)="/|content="{site})([\w.-]+\.(?:css|js|svg|webp|png))"',
             lambda m: f'{m[1]}{version(m[2])}"',
             path.read_text(),
         )

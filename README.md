@@ -67,7 +67,8 @@ examples and version numbers in `sections.py`, and the provider diagrams in
 - **Colours** are tokens at the top of `public/site.css`. The SVG diagrams in
   `public/` and `layers()` in `sections.py` repeat the accent as hex values.
 - **Illustrations** follow the accent. `python3 tools/recolor.py [degrees]`
-  shifts the originals from `art-src/` into `public/`. It needs Pillow and
+  shifts the originals from `art-src/` into `public/`
+  and makes their black background transparent. It needs Pillow and
   NumPy. The default of 23° turns the original orange into amber.
 - **The link preview** shown in Slack and social posts is `public/card.png`. Edit
   `tools/card.html` and save a 1200 × 630 screenshot of it over that file.

@@ -29,11 +29,14 @@
       href="#architecture"
       aria-label="Explore the Airlock session walkthrough"
     >
-      <img
-        src="/assembly.webp"
-        fetchpriority="high"
-        alt="Engraved exploded view of a mechanical airlock: an iris door, an amber seal and the chamber behind them"
-      />
+      <picture>
+        <source media="(max-width: 800px)" srcset="/assembly-small.webp" />
+        <img
+          src="/assembly.webp"
+          fetchpriority="high"
+          alt="Engraved exploded view of a mechanical airlock: an iris door, an amber seal and the chamber behind them"
+        />
+      </picture>
     </a>
     <svg class="leaders" viewBox="0 0 600 600" aria-hidden="true">
       <path pathLength="1" d="M210 66H300L372 112" /><circle cx="372" cy="112" r="3.5" />

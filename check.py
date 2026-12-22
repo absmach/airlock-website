@@ -15,7 +15,7 @@ class Links(HTMLParser):
         for key, value in attrs:
             if key == "id":
                 self.ids.add(value)
-            if key in ("href", "src"):
+            if key in ("href", "src", "srcset"):
                 self.urls.append(value)
 
 
