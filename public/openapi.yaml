@@ -1,0 +1,255 @@
+openapi: 3.0.3
+info:
+  title: Airlock session management
+  version: 1.0.0-preview
+  description: |
+    Requests use Atom bearer tokens. Each operation names the required Atom action on
+    the token's tenant. Supply Content-Length on requests with bodies. Query parameters
+    and encoded request bodies are unsupported. Management responses include a
+    server-generated X-Request-Id UUID for audit correlation. Health checks omit it.
+security:
+  - Atom: []
+paths:
+  /health/live:
+    get:
+      operationId: live
+      security: []
+      responses:
+        '200':
+          description: The listener is up
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [live]
+                properties:
+                  live: {type: boolean}
+  /health/ready:
+    get:
+      operationId: ready
+      security: []
+      responses:
+        '200':
+          description: The controller and ledger are available for requests
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [ready]
+                properties:
+                  ready: {type: boolean}
+        '503': {$ref: '#/components/responses/Error'}
+  /v1/sessions:
+    post:
+      operationId: createSession
+      summary: Reserve a session (airlock.create)
+      description: Poll by ID until ready. For a lost response use GET /v1/sessions/receipt. After removal, repeating a POST with the same key can create a new Machine.
+      parameters:
+        - {$ref: '#/components/parameters/Key'}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {type: object, additionalProperties: false, maxProperties: 0}
+            example: {}
+      responses:
+        '202': {$ref: '#/components/responses/Session'}
+        '200': {$ref: '#/components/responses/Session'}
+        default: {$ref: '#/components/responses/Error'}
+  /v1/sessions/receipt:
+    get:
+      operationId: getCreationReceipt
+      summary: Recover the session ID for a creation key (airlock.create)
+      description: |
+        Supply the original Idempotency-Key. The lookup uses the same Atom
+        tenant and permission as creation. It only reads the local ledger.
+        A 404 can mean admission is pending, the key belongs to a different
+        tenant, or the record is missing or expired. It cannot prove the
+        original request had no effect. Never retry a POST based on a 404.
+      parameters:
+        - {$ref: '#/components/parameters/Key'}
+      responses:
+        '200':
+          description: The original reservation, including retained stopped sessions
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required: [id]
+                properties:
+                  id: {type: string, format: uuid}
+        default: {$ref: '#/components/responses/Error'}
+  /v1/sessions/{id}:
+    parameters:
+      - {$ref: '#/components/parameters/Id'}
+    get:
+      operationId: getSession
+      summary: Read the current session state (airlock.read)
+      responses:
+        '200': {$ref: '#/components/responses/Session'}
+        default: {$ref: '#/components/responses/Error'}
+    delete:
+      operationId: stopSession
+      summary: Cancel active work and request termination (airlock.stop)
+      description: A 202 response requires polling. A 200 response confirms completion.
+      responses:
+        '202': {$ref: '#/components/responses/Session'}
+        '200': {$ref: '#/components/responses/Session'}
+        default: {$ref: '#/components/responses/Error'}
+  /v1/sessions/{id}/receipt:
+    get:
+      operationId: getOperationReceipt
+      summary: Look up a command or upload by its original key (airlock.read)
+      description: |
+        Supply the same Idempotency-Key used for exec or upload. A completed
+        command can have a nonzero exit code. This read never repeats work or
+        returns output. A 404 can mean the key has yet to be admitted, the
+        session or receipt is absent, or the tenant differs. Do not infer
+        that a lost request had no effect. Receipts expire with their session row.
+      parameters:
+        - {$ref: '#/components/parameters/Id'}
+        - {$ref: '#/components/parameters/Key'}
+      responses:
+        '200':
+          description: The recorded operation and its current status
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [kind, state]
+                additionalProperties: false
+                properties:
+                  kind:
+                    type: string
+                    enum: [exec, upload, unknown]
+                    description: Older ledgers may have retained only a used key hash.
+                  state:
+                    type: string
+                    enum: [running, completed, rejected, unknown]
+                    description: Rejected means archive validation failed or the executable was missing. Unknown means the outcome cannot be established.
+        default: {$ref: '#/components/responses/Error'}
+  /v1/sessions/{id}/exec:
+    parameters:
+      - {$ref: '#/components/parameters/Id'}
+    post:
+      operationId: exec
+      summary: Execute argv inside a ready session (airlock.exec)
+      description: |
+        A 504 timeout or 502 worker failure leaves the outcome unknown and
+        stops the session. A missing executable returns 422 and keeps it ready.
+      parameters:
+        - {$ref: '#/components/parameters/Key'}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [argv]
+              properties:
+                argv:
+                  type: array
+                  minItems: 1
+                  maxItems: 128
+                  items: {type: string}
+                  example: [cat, hello]
+      responses:
+        '200':
+          description: Combined output, limited to 65536 bytes before base64 encoding
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [exit_code, output_base64, truncated]
+                properties:
+                  exit_code: {type: integer}
+                  output_base64: {type: string, format: byte}
+                  truncated: {type: boolean, description: The runner or HTTP service omitted some command output}
+        default: {$ref: '#/components/responses/Error'}
+  /v1/sessions/{id}/workspace:
+    parameters:
+      - {$ref: '#/components/parameters/Id'}
+    put:
+      operationId: upload
+      summary: Replace the workspace (airlock.upload)
+      parameters:
+        - {$ref: '#/components/parameters/Key'}
+      requestBody:
+        required: true
+        content:
+          application/x-tar:
+            schema: {type: string, format: binary, description: Uncompressed tar up to 4 MiB}
+      responses:
+        '200':
+          description: Workspace imported
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [uploaded]
+                properties:
+                  uploaded: {type: boolean}
+        default: {$ref: '#/components/responses/Error'}
+    get:
+      operationId: download
+      summary: Download the workspace (airlock.download)
+      description: |
+        Returns 422 invalid_archive when the tree breaks the export rules,
+        for example a link, a .git entry or an entry over the limits.
+      responses:
+        '200':
+          description: Untrusted uncompressed tar up to 6 MiB
+          content:
+            application/x-tar:
+              schema: {type: string, format: binary}
+        default: {$ref: '#/components/responses/Error'}
+components:
+  securitySchemes:
+    Atom: {type: http, scheme: bearer}
+  parameters:
+    Key:
+      name: Idempotency-Key
+      in: header
+      required: true
+      description: Creates are scoped by tenant. Exec and upload share a per-session namespace and reject duplicates with 409.
+      schema: {type: string, pattern: '^[A-Za-z0-9._-]{1,128}$'}
+    Id:
+      name: id
+      in: path
+      required: true
+      schema: {type: string, format: uuid}
+  responses:
+    Session:
+      description: Session state at the time of the request
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [id, state, expires_at_ms, last_operation]
+            properties:
+              id: {type: string, format: uuid}
+              state: {type: string, enum: [starting, ready, uncertain, stopping, stopped]}
+              expires_at_ms: {type: integer, format: int64, description: Unix time in milliseconds}
+              last_operation:
+                type: object
+                nullable: true
+                required: [kind, state]
+                properties:
+                  kind: {type: string, enum: [exec, upload]}
+                  state: {type: string, enum: [running, completed, rejected, unknown]}
+    Error:
+      description: |
+        400 invalid request, 401 missing or expired token, 403 Atom denial,
+        404 absent or outside tenant, 409 busy, cancelled or duplicate,
+        413 too large, 422 invalid tar or missing executable, 429 capacity exhausted,
+        502 worker failure,
+        503 unavailable or 504 work timeout.
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [error]
+            properties:
+              error: {type: string}

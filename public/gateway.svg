@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 370" fill="none" stroke="#74767a" stroke-width="1.6">
+  <g transform="translate(202 185)">
+    <circle r="162" stroke-dasharray="2 8"/>
+    <circle r="145" stroke="#46484c"/>
+    <circle r="128" fill="#11141a" stroke="#ffb629" stroke-width="2"/>
+    <circle r="118" stroke="#80591a" stroke-dasharray="64 10"/>
+    <path d="M-40-35 0-56 40-35V11L0 32 -40 11ZM-40-35 0-14 40-35M0-14V32M-20-45 20-25V21M20-45 -20-25V21" stroke="#f6f7f8" stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="M56-10H246" stroke-dasharray="4 6"/>
+    <rect x="118" y="-35" width="20" height="50" rx="4" fill="#ffb629" stroke="#ffb629"/>
+    <g transform="translate(259 -10)" stroke="#ffb629" stroke-width="4" stroke-linejoin="round">
+      <path d="M-10 15A26 26 0 1 1 10 15V27H21V39H10V53H-10Z" fill="#2a1f0a"/>
+      <circle cy="-12" r="7"/>
+    </g>
+  </g>
+  <g stroke="none" fill="#d7d9de" font-family="monospace" font-size="17" text-anchor="middle">
+    <text x="202" y="252">Guest</text><text x="463" y="262">Model key</text>
+    <text x="330" y="134" fill="#ffb629" stroke="#11141a" stroke-width="8" paint-order="stroke">Gateway</text>
+  </g>
+</svg>

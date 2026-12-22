@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 530 370" fill="none" stroke="#82858b" stroke-width="1.5">
+  <defs>
+    <g id="unit" stroke-linejoin="round">
+      <path d="M-59 8V-6L0-35 59-6V8L0 37Z" fill="#11141a"/>
+      <path d="M-59-6L0 23 59-6M0 23V37"/>
+      <path d="M-41-6 0-26 41-6 0 14Z" stroke-dasharray="3 4"/>
+      <path d="M-18 7v-20L0-22 18-13V7L0 16Z" transform="translate(0 -14)" fill="#2a1f0a" stroke="#ffb629"/>
+      <path d="M-18-27 0-18 18-27M0-18V2" stroke="#ffb629"/>
+    </g>
+  </defs>
+  <g stroke-dasharray="4 5"><path d="M265 170 100 85M265 170 430 85M265 170 100 258M265 170 430 258"/></g>
+  <g stroke="#ffb629" stroke-width="2">
+    <path d="M193 171V190L265 225 337 190V171L265 136Z" fill="#5a4010"/>
+    <path d="M193 171 265 206 337 171 265 136Z" fill="#2a1f0a"/>
+    <path d="M265 206V225M229 171 265 153 301 171 265 189Z" fill="#ffb629"/>
+  </g>
+  <use href="#unit" x="100" y="85"/><use href="#unit" x="430" y="85"/>
+  <use href="#unit" x="100" y="258"/><use href="#unit" x="430" y="258"/>
+  <g font-family="monospace" font-size="17" text-anchor="middle" fill="#d2d3d5" stroke="none">
+    <text x="100" y="152">Kubernetes</text><text x="430" y="152">Firecracker</text>
+    <text x="100" y="325">Fly Machines</text><text x="430" y="325">Northflank</text>
+    <text x="265" y="118" fill="#ffb629">Runner</text>
+  </g>
+</svg>

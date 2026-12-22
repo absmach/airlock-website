@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 380" fill="none" stroke="#82858b" stroke-width="1.6" stroke-linejoin="round">
+ <defs>
+   <pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0V10" stroke="#2a1f0a" stroke-width="3"/></pattern>
+ </defs>
+ <rect x="162" y="12" width="216" height="346" rx="26" fill="#11141a" stroke-dasharray="4 5"/>
+ <path d="M75 208H216M324 208H465" stroke="#ffb629"/>
+ <path d="M148 201l7 7-7 7M406 201l7 7-7 7" stroke="#ffb629"/>
+ <path d="M270 100V158" stroke-dasharray="3 4"/>
+ <g stroke="#ffb629" stroke-width="2.4">
+   <path d="M270 150 322 178V238L270 266 218 238V178Z" fill="url(#grid)"/>
+   <path d="M244 206V189L270 175 296 189V225L270 239 244 225ZM257 181V232M283 181V232"/>
+   <path d="M260 56A14 14 0 1 1 260 45L292 45V62H284V54H276V60H268V56Z"/>
+ </g>
+ <g fill="#11141a" stroke="#c3c4c6" stroke-width="2">
+  <path d="M61 177 89 192V224L61 239 33 224V192ZM33 192 61 208 89 192M61 208V239M47 185 75 200V232"/>
+  <path d="M479 177 507 192V224L479 239 451 224V192ZM479 177V239M451 192 507 224M451 224 507 192"/>
+ </g>
+ <path d="M270 279V309H61V283M479 283V309H270M55 291 61 283 67 291" stroke="#94989e" stroke-dasharray="4 4"/>
+ <g stroke="none" fill="#e1e3e5" font-size="16" font-family="monospace" text-anchor="middle">
+  <text x="270" y="92">Provider key</text><text x="61" y="264">Agent</text><text x="479" y="264">Model</text>
+  <text x="270" y="286" fill="#ffb629" stroke="#11141a" stroke-width="8" paint-order="stroke">Gateway</text><text x="270" y="337">Response</text>
+  <text x="100" y="153" fill="#ffb629">Token</text><text x="440" y="153" fill="#ffb629">Key</text>
+ </g>
+</svg>

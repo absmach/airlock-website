@@ -1,0 +1,10 @@
+{
+  "name": "airlock-website",
+  "private": true,
+  "scripts": {
+    "build": "python3 build.py",
+    "preview": "python3 build.py --preview",
+    "test": "npm run build && python3 check.py && node --check public/site.js",
+    "dev": "npm run build && python3 -m http.server 4173 --directory dist --bind 127.0.0.1"
+  }
+}

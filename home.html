@@ -1,0 +1,161 @@
+<section id="overview">
+  <div class="wrap hero">
+    <div class="intro">
+      <div class="label">Open-source agent sandbox · Apache 2.0</div>
+      <h1>Let agents run.<br /><em>Keep control.</em></h1>
+      <p>
+        Airlock runs AI agents in sandboxes. Decide where they can connect,
+        which models they can call, and when their access ends.
+      </p>
+      <div class="actions">
+        <a class="primary" href="/docs/#quick-start">Get started <span>→</span></a
+        ><a class="secondary" href="#architecture"
+          ><svg
+            width="16"
+            height="16"
+            viewBox="0 0 16 16"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+          >
+            <path d="M3 2 14 8 3 14Z" stroke-linejoin="round" /></svg
+          >How it works</a
+        >
+      </div>
+    </div>
+    <div class="stage">
+    <a
+      class="machine"
+      href="#architecture"
+      aria-label="Explore the Airlock session walkthrough"
+    >
+      <img
+        src="/assembly.webp"
+        fetchpriority="high"
+        alt="Engraved exploded view of a mechanical airlock: an iris door, an amber seal and the chamber behind them"
+      />
+    </a>
+    <svg class="leaders" viewBox="0 0 600 600" aria-hidden="true">
+      <path pathLength="1" d="M210 66H300L372 112" /><circle cx="372" cy="112" r="3.5" />
+      <path pathLength="1" d="M446 462H424L392 424" /><circle cx="392" cy="424" r="3.5" />
+      <path pathLength="1" d="M356 556H292L262 510" /><circle cx="262" cy="510" r="3.5" />
+    </svg>
+    <dl class="parts">
+      <div><dt>Sandbox</dt><dd>Where the agent runs</dd></div>
+      <div><dt>Model gateway</dt><dd>Holds the key</dd></div>
+      <div><dt>Egress policy</dt><dd>Decides what gets out</dd></div>
+    </dl>
+    </div>
+  </div>
+</section>
+<div class="strip">
+  <div class="wrap platforms">
+    <small>Execution providers</small>
+    <a href="/docs/kubernetes/"
+      >{{mark:kubernetes}}Kubernetes</a
+    >
+    <a href="/docs/firecracker/"
+      >{{mark:firecracker}}Firecracker</a
+    >
+    <a href="/docs/fly-machines/"
+      >{{mark:fly}}Fly.io</a
+    >
+    <a href="/docs/northflank/"
+      >{{mark:northflank}}Northflank</a
+    >
+  </div>
+</div>
+<section id="architecture" class="wrap section">
+  <div class="label">Overview</div>
+  <h2>Inside a session.</h2>
+  <a class="more" href="/platform/">Explore the platform →</a>
+  <div class="walk">
+    <div class="steps">{{steps}}</div>
+    <div class="diagram">
+      <small>Session simulation <b id="count"></b></small>
+      <div class="chamber">
+        <div class="core">
+          <svg
+            viewBox="0 0 80 80"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path
+              d="M40 5 71 22V58L40 75 9 58V22ZM9 22 40 40 71 22M40 40V75M25 14 56 31V66M55 14 24 31V66"
+            /></svg
+          >Agent
+        </div>
+        <svg viewBox="-100 -100 200 200" class="iris">{{blades}}</svg>
+      </div>
+      <output></output>
+    </div>
+  </div>
+</section>
+<section id="providers" class="paper">
+  <div class="wrap section directory">
+    <div>
+      <div class="label">Providers</div>
+      <h2>Choose where<br />agents run.</h2>
+      <p>
+        Your provider sets the isolation boundary. Check network and resource
+        limits before running untrusted code.
+      </p>
+      <a href="/providers/#compare">Compare providers →</a>
+      <div class="instrument providers" aria-hidden="true"></div>
+    </div>
+    <div class="directory-list">{{cards}}</div>
+  </div>
+</section>
+{{loom}}
+{{ledger}}
+<section class="wrap section paths">
+  <div class="label">Deployment</div>
+  <h2>How will you use Airlock?</h2>
+  <div class="cards">
+    <a href="/platform/#deployment"
+      ><div class="instrument platform" aria-hidden="true"></div>
+      <span>↗</span><strong>Embed the runner</strong>
+      <p>
+        Start the runner inside your own service and keep identity and policy
+        in your application.
+      </p></a
+    >
+    <a href="/security/#gateway"
+      ><div class="instrument gateway" aria-hidden="true"></div>
+      <span>↗</span><strong>Broker model calls</strong>
+      <p>
+        Let an agent call a model with a temporary token while Airlock holds the
+        provider key.
+      </p></a
+    >
+    <a href="/api/"
+      ><div class="instrument api" aria-hidden="true"></div>
+      <span>↗</span><strong>Connect over HTTP</strong>
+      <p>
+        Try the standalone preview with Atom authorization and Fly Machines
+        sessions.
+      </p></a
+    >
+  </div>
+</section>
+{{built}}
+<section class="wrap section start">
+  <div>
+    <div class="label">Quick start</div>
+    <h2>Run it locally.</h2>
+    <p>
+      Three commands in a trusted checkout on Linux. No cloud account, cluster
+      or model key. The Host adapter runs with your permissions, so use trusted
+      inputs only.
+    </p>
+    <a href="/docs/#quick-start">Read the setup guide →</a>
+  </div>
+  <div class="terminal">
+    <small>Shell</small>
+    <pre><code>cd examples
+mix deps.get --check-locked
+mix run local.exs</code></pre>
+    <samp>Hello from Airlock!</samp>
+  </div>
+</section>

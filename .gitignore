@@ -1,0 +1,23 @@
+# Build output
+/dist/
+/preview/
+
+# Dependencies and caches
+.pydeps/
+node_modules/
+__pycache__/
+.ruff_cache/
+.wrangler/
+
+# Local settings and secrets
+.env
+.env.*
+.dev.vars*
+*.pem
+*.key
+
+# Editors and systems
+.DS_Store
+.idea/
+.vscode/
+*.log
